@@ -24,6 +24,14 @@ Headline results from the fictional demonstration data:
 
 A list of orders on its own does not answer business questions. This project shows how a structured database plus ten focused queries can answer: How much did we earn? Which regions, categories, products and channels drive performance? Is revenue growing month by month? Who are the most valuable repeat customers, and which registered customers have never bought anything?
 
+## Features
+
+- Ten documented business queries, each stating its question and the SQL techniques it demonstrates
+- Relational schema with foreign keys, `CHECK` constraints and sale-time price/cost snapshots
+- Completed-order filtering throughout, so cancelled orders never inflate revenue or profit
+- Standard-library runner and 17 automated tests; no packages to install
+- Fictional data clearly labelled, with headline results reproduced from the actual queries
+
 ## Database design
 
 Four tables, linked by foreign keys:
@@ -241,6 +249,15 @@ Limitations to keep in mind:
 - The dataset is small (72 completed orders) and entirely fictional, so the insights illustrate method, not market reality.
 - Prices and costs do not change over time, and there are no discounts, returns or taxes.
 - Dates are stored as ISO text (`YYYY-MM-DD`), which is the usual SQLite approach; other databases offer native date types.
+
+## Future improvements
+
+Realistic next learning steps, not yet implemented:
+
+- Practise indexing and `EXPLAIN QUERY PLAN` on a larger fictional dataset
+- Add transactions and safe update/delete exercises with rollback
+- Port the queries to PostgreSQL to learn dialect differences beyond `STRFTIME`
+- Connect the database to a small Python report so SQL results feed a dashboard
 
 ## Licence
 
