@@ -1,12 +1,14 @@
 # SQL Sales Analysis
 
+[![Tests](https://github.com/ahmedsaeedofficial01/sql-sales-analysis/actions/workflows/tests.yml/badge.svg)](https://github.com/ahmedsaeedofficial01/sql-sales-analysis/actions/workflows/tests.yml)
+
 A beginner, project-based SQL analysis of a fictional retail sales database: ten business questions answered with joins, aggregation, common table expressions (CTEs), window functions, `CASE` expressions and subqueries, runnable end to end with SQLite.
 
 > **Fictional demonstration data:** Every customer, order and amount in this project was invented for learning. No real company, customer or private data is used, and the results must not be presented as real business performance. All amounts are in Pakistani rupees (PKR).
 
 ## Overview
 
-This project is part of Ahmed Saeed's business-analytics portfolio. It takes the same kind of fictional retail sales data used in his Excel dashboard project — five Pakistani regions, four sales channels, three product categories (Electronics, Office, Lifestyle) and twelve products — and organises it into a small relational database instead of a spreadsheet, so the analysis is done with SQL queries rather than formulas.
+This project is part of Ahmed Saeed's business-analytics portfolio. It uses the same business theme as his Excel dashboard project — five Pakistani regions, four sales channels, three product categories (Electronics, Office, Lifestyle) and twelve products — but the dataset itself is **separate and much smaller**: it was generated independently for this SQL project (75 fictional orders, 72 completed) and does **not** contain the same records as the Excel project's 1,316 fictional orders. Here the data is organised into a small relational database instead of a spreadsheet, so the analysis is done with SQL queries rather than formulas.
 
 The database holds 24 fictional customers, 12 products, 75 orders (72 completed and 3 cancelled) and 120 order lines across the twelve months of 2026. Every revenue and profit query filters to completed orders only, so cancelled orders never inflate the results.
 
@@ -35,6 +37,10 @@ A list of orders on its own does not answer business questions. This project sho
 ## Database design
 
 Four tables, linked by foreign keys:
+
+![Entity-relationship diagram of the four tables](assets/er-diagram.png)
+
+One customer can place many orders, and one order can contain many order lines; each order line references one product, so products appear across many orders through `order_items`. The composite primary key `(order_id, product_id)` prevents the same product appearing twice on one order.
 
 ```text
 customers (customer_id, full_name, city, region, segment, joined_date)
@@ -230,6 +236,8 @@ sql-sales-analysis/
 ├── README.md
 ├── LICENSE
 ├── .gitignore
+├── assets/
+│   └── er-diagram.png                  # Entity-relationship diagram
 ├── run_analysis.py                     # Builds the database and runs all queries
 ├── .github/workflows/tests.yml         # GitHub Actions: run + tests on push
 ├── sql/
